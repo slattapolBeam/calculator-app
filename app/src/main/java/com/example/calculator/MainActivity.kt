@@ -117,4 +117,21 @@ class MainActivity : AppCompatActivity() {
             display.text = current
         }
     }
+    
+    private fun backspace() {
+    // ถ้าจอกำลังแสดงผลลัพธ์อยู่ (เพิ่งกด =) ไม่ให้ลบ ป้องกันลบผลลัพธ์ทีละตัว
+    if (isNewOperation) return
+
+    if (current.isNotEmpty()) {
+        current = current.dropLast(1)          // ตัดตัวสุดท้ายออก 1 ตัว
+
+        // ถ้าลบจนเหลือแค่ "-" หรือว่าง ให้กลับเป็นว่าง
+        if (current == "-" || current.isEmpty()) {
+            current = ""
+            display.text = "0"
+        } else {
+            display.text = current
+        }
+    }
+}
 }
